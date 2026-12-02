@@ -1,0 +1,95 @@
+import { useLocation } from 'react-router-dom';
+import { AnimatePresence, motion } from 'framer-motion';
+import { Calculator, Loader2 } from 'lucide-react';
+import { Container, PageHeader } from '@/components/layout/PageHeader';
+import { Card } from '@/components/ui/card';
+import { Alert } from '@/components/ui/alert';
+import { EmptyState, ChartSkeleton } from '@/components/ui/states';
+import { CalculatorForm } from '@/components/calculators/CalculatorForm';
+import { SolutionView } from '@/components/calculators/SolutionView';
+import { useCalculator } from '@/hooks/useCalculator';
+
+export default function CalculatorPage() {
+  const location = useLocation();
+  const calc = useCalculator(location.search);
+  const { state, result, computing, runtimeError } = calc;
+
+  const errorList = Object.values(calc.fieldErrors);
+
+  return (
+    <Container>
+      <PageHeader
+        eyebrow="Инструмент"
+        title="Калькулятор вероятностей"
+        description="Выберите метод, задайте параметры схемы Бернулли и получите ответ с пошаговым решением, сравнением точного и приближённого результатов и графиком распределения. Параметры сохраняются автоматически."
+      />
+
+      <div className="grid gap-6 lg:grid-cols-[minmax(0,26rem)_minmax(0,1fr)] xl:grid-cols-[minmax(0,28rem)_minmax(0,1fr)]">
+        <div>
+          <Card className="p-5 sm:p-6 lg:sticky lg:top-24">
+            <CalculatorForm
+              state={state}
+              errors={calc.fieldErrors}
+              computing={computing}
+              onMethodChange={calc.setMethod}
+              onParamChange={calc.setParam}
+              onContinuityChange={calc.setContinuityCorrection}
+              onPreset={calc.loadPreset}
+              onSubmit={calc.calculate}
+              onReset={calc.reset}
+            />
+          </Card>
+        </div>
+
+        <div className="min-w-0">
+          <AnimatePresence mode="wait">
+            {runtimeError ? (
+              <motion.div key="error" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
+                <Alert variant="error" title="Ошибка вычисления">
+                  {runtimeError}
+                </Alert>
+              </motion.div>
+            ) : errorList.length > 0 ? (
+              <motion.div key="invalid" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
+                <Alert variant="error" title="Проверьте входные данные">
+                  <ul className="list-inside list-disc space-y-0.5">
+                    {errorList.map((e) => (
+                      <li key={e}>{e}</li>
+                    ))}
+                  </ul>
+                </Alert>
+              </motion.div>
+            ) : computing ? (
+              <motion.div key="loading" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
+                <Card className="p-6" aria-busy="true">
+                  <p className="mb-6 flex items-center gap-2 text-sm text-muted-foreground">
+                    <Loader2 className="size-4 animate-spin text-primary" /> Выполняется вычисление…
+                  </p>
+                  <ChartSkeleton height={240} />
+                </Card>
+              </motion.div>
+            ) : result ? (
+              <motion.div
+                key={`result-${result.solution.method}-${result.solution.probability}`}
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.3 }}
+              >
+                <SolutionView solution={result.solution} warnings={result.warnings} fileName={`reshenie-${result.solution.method}`} />
+              </motion.div>
+            ) : (
+              <motion.div key="empty" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
+                <EmptyState
+                  icon={<Calculator />}
+                  title="Результат появится здесь"
+                  description="Введите параметры и нажмите «Вычислить» или выберите один из демонстрационных примеров."
+                />
+              </motion.div>
+            )}
+          </AnimatePresence>
+        </div>
+      </div>
+    </Container>
+  );
+}
