@@ -1,4 +1,25 @@
-import { Code2, Coins, Dices, Factory, FlaskConical, ScanSearch, Server, Target, Trophy, Zap, type LucideIcon } from 'lucide-react';
+import {
+  BarChart3,
+  Code2,
+  Coins,
+  Dices,
+  Factory,
+  FlaskConical,
+  Gamepad2,
+  GraduationCap,
+  HeartPulse,
+  Leaf,
+  Plane,
+  ScanSearch,
+  Server,
+  ShieldCheck,
+  Target,
+  Trophy,
+  Truck,
+  Wifi,
+  Zap,
+  type LucideIcon,
+} from 'lucide-react';
 import type { ProblemIcon } from '@/types';
 
 const ICONS: Record<ProblemIcon, LucideIcon> = {
@@ -12,6 +33,15 @@ const ICONS: Record<ProblemIcon, LucideIcon> = {
   dice: Dices,
   zap: Zap,
   target: Target,
+  heart: HeartPulse,
+  leaf: Leaf,
+  plane: Plane,
+  shield: ShieldCheck,
+  wifi: Wifi,
+  truck: Truck,
+  gamepad: Gamepad2,
+  graduation: GraduationCap,
+  chart: BarChart3,
 };
 
 export function ProblemIconView({ icon, className }: { icon: ProblemIcon; className?: string }) {
