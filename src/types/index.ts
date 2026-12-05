@@ -116,4 +116,13 @@ export type ProblemIcon =
   | 'flask'
   | 'dice'
   | 'zap'
-  | 'target';
+  | 'target'
+  | 'heart'
+  | 'leaf'
+  | 'plane'
+  | 'shield'
+  | 'wifi'
+  | 'truck'
+  | 'gamepad'
+  | 'graduation'
+  | 'chart';

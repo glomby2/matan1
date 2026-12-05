@@ -6,3 +6,6 @@ export * from './compare';
 export * from './validation';
 export * from './solver';
 export * from './distribution';
+export * from './clt';
+export * from './lln';
+export * from './markov';

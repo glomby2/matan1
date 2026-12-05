@@ -31,7 +31,9 @@ export function DisplayFormula({ latex, caption, emphasis = false }: { latex: st
         emphasis ? 'border-primary/30 bg-[linear-gradient(135deg,color-mix(in_srgb,var(--primary)_8%,transparent),color-mix(in_srgb,var(--violet)_6%,transparent))]' : 'border-border bg-card/60',
       )}
     >
-      <Formula latex={latex} block className="text-[1.02rem]" />
+      <div className="overflow-x-auto">
+        <Formula latex={latex} block className="text-[1.02rem]" />
+      </div>
       {caption && <figcaption className="mt-2 text-center text-xs text-subtle-foreground">{caption}</figcaption>}
     </figure>
   );

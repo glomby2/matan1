@@ -19,6 +19,7 @@ import { Container, SectionTitle } from '@/components/layout/PageHeader';
 import { FormulaCard } from '@/components/formulas/FormulaCard';
 import { Formula } from '@/components/formulas/Formula';
 import { HeroDistribution } from '@/components/charts/HeroDistribution';
+import { PROBLEMS } from '@/data/problems';
 
 const FEATURES = [
   {
@@ -29,7 +30,7 @@ const FEATURES = [
   { icon: ListOrdered, title: 'Пошаговые решения', text: 'Каждый ответ сопровождается подстановкой чисел в формулу и объяснением результата.' },
   { icon: Gauge, title: 'Сравнение методов', text: 'Точное значение по Бернулли против приближений Муавра — Лапласа с абсолютной и относительной ошибкой.' },
   { icon: ChartSpline, title: 'Живые графики', text: 'Гистограмма биномиального распределения, кривая Гаусса, M(X) и σ — всё перестраивается мгновенно.' },
-  { icon: FlaskConical, title: 'Библиотека задач', text: 'Задачи из спорта, производства, ИТ и надёжности с изменяемыми параметрами.' },
+  { icon: FlaskConical, title: 'Библиотека задач', text: 'Задачи из спорта, медицины, производства, финансов, ИТ, логистики и других сфер — с изменяемыми параметрами.' },
   { icon: FileDown, title: 'Экспорт и копирование', text: 'Решение можно скопировать текстом или сохранить в PDF вместе с формулами и графиком.' },
 ];
 
@@ -92,7 +93,7 @@ export default function HomePage() {
             >
               {[
                 ['3', 'метода решения'],
-                ['11', 'практических задач'],
+                [String(PROBLEMS.length), 'практических задач'],
                 ['10⁶', 'максимум испытаний'],
               ].map(([v, l]) => (
                 <div key={l}>

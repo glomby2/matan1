@@ -15,6 +15,7 @@ import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { SolutionView } from '@/components/calculators/SolutionView';
 import { ProblemParamEditor } from '@/components/calculators/ProblemParamEditor';
 import { ProblemIconView } from '@/components/calculators/ProblemIconView';
+import { AppliedExamples } from '@/components/calculators/AppliedExamples';
 import { DistributionChart } from '@/components/charts/DistributionChart';
 import { cn } from '@/utils/cn';
 import { formatParamPlain } from '@/utils/format';
@@ -127,6 +128,8 @@ export default function ProblemsPage() {
           <ProblemDetail key={selected.id} problem={selected} />
         </div>
       </div>
+
+      <AppliedExamples />
     </Container>
   );
 }
