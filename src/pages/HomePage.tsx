@@ -59,8 +59,7 @@ export default function HomePage() {
               variants={fade}
               className="text-4xl font-semibold leading-[1.08] tracking-tight text-balance sm:text-5xl lg:text-[3.4rem]"
             >
-              Формулы <span className="text-gradient">Бернулли</span> и{' '}
-              <span className="text-gradient">Муавра — Лапласа</span> в задачах теории вероятностей
+              <span className="text-gradient">Вероятностная</span> лаборатория
             </motion.h1>
             <motion.p
               initial="hidden"
@@ -69,8 +68,8 @@ export default function HomePage() {
               variants={fade}
               className="mt-6 max-w-xl text-lg leading-relaxed text-muted-foreground text-pretty"
             >
-              Интерактивная лаборатория: точные вычисления в схеме Бернулли, нормальное приближение при большом числе испытаний,
-              пошаговые решения и наглядные графики.
+              От схемы Бернулли и формул Муавра — Лапласа до закона больших чисел, центральной предельной теоремы,
+              цепей Маркова и теории очередей. Считайте, сравнивайте и смотрите на распределения.
             </motion.p>
             <motion.div initial="hidden" animate="show" custom={3} variants={fade} className="mt-8 flex flex-wrap gap-3">
               <Button asChild variant="gradient" size="lg">

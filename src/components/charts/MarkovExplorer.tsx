@@ -25,6 +25,7 @@ import {
   mm1,
   mm1Distribution,
   stationaryDistribution,
+  timeInStates,
   validateTransitionMatrix,
   type Matrix,
 } from '@/math';
@@ -89,6 +90,8 @@ export function MarkovExplorer() {
   const [rates, setRates] = useState<Matrix>(() => clone(RATE_PRESETS[2]));
   const [lambda, setLambda] = useState(4);
   const [mu, setMu] = useState(5);
+  const [horizon, setHorizon] = useState(1000);
+  const [continuousHorizon, setContinuousHorizon] = useState(100);
 
   const labels = LABELS.slice(0, size);
 
@@ -280,6 +283,15 @@ export function MarkovExplorer() {
                 </div>
               </div>
 
+              <StateTimeBreakdown
+                pi={pi}
+                labels={labels}
+                horizon={horizon}
+                onHorizonChange={setHorizon}
+                unit="шагов"
+                title="Сколько времени система проводит в каждом состоянии"
+              />
+
               <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
                 {returnTimes?.map((value, i) => (
                   <Stat
@@ -418,6 +430,14 @@ export function MarkovExplorer() {
                   <Stat key={i} label={`π(${labels[i]})`} value={formatPercent(value, 2)} />
                 ))}
               </div>
+              <StateTimeBreakdown
+                pi={continuousPi}
+                labels={labels}
+                horizon={continuousHorizon}
+                onHorizonChange={setContinuousHorizon}
+                unit="ед. времени"
+                title="Суммарное время в каждом состоянии за период наблюдения"
+              />
               <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
                 {sojourn.map((value, i) => (
                   <Stat
@@ -552,6 +572,60 @@ export function MarkovExplorer() {
           )}
         </TabsContent>
       </Tabs>
+    </div>
+  );
+}
+
+function StateTimeBreakdown({
+  pi,
+  labels,
+  horizon,
+  onHorizonChange,
+  unit,
+  title,
+}: {
+  pi: number[];
+  labels: string[];
+  horizon: number;
+  onHorizonChange: (value: number) => void;
+  unit: string;
+  title: string;
+}) {
+  const times = timeInStates(pi, horizon);
+  return (
+    <div className="space-y-2 rounded-lg border border-border bg-card/40 p-3">
+      <div className="flex flex-wrap items-start justify-between gap-2">
+        <div>
+          <p className="text-xs font-medium text-foreground">{title}</p>
+          <p className="mt-0.5 text-[0.65rem] text-muted-foreground">
+            Каждое состояние занимает долю πᵢ от периода наблюдения: tᵢ = πᵢ · T.
+          </p>
+        </div>
+        <label className="flex items-center gap-1.5 text-xs text-muted-foreground">
+          Период T
+          <Input
+            type="number"
+            min={0}
+            step={Math.max(1, Math.round(horizon / 10))}
+            value={horizon}
+            onChange={(event) => {
+              const value = Number(event.target.value);
+              if (Number.isFinite(value)) onHorizonChange(Math.max(0, value));
+            }}
+            className="h-8 w-24 px-2 text-right text-xs"
+            aria-label={`Период наблюдения в ${unit}`}
+          />
+          <span>{unit}</span>
+        </label>
+      </div>
+      <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+        {times.map((value, i) => (
+          <Stat key={i} label={`${labels[i]}: время`} value={`${formatNumber(value, 0)} ${unit}`} />
+        ))}
+      </div>
+      <div className="overflow-x-auto">
+        <Formula latex="t_i = \pi_i T" />
+      </div>
     </div>
   );
 }

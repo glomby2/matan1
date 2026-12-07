@@ -109,6 +109,12 @@ export function meanReturnTimes(pi: number[]): number[] {
   return pi.map((p) => (p > 1e-12 ? 1 / p : Number.POSITIVE_INFINITY));
 }
 
+/** Среднее время в каждом состоянии за период наблюдения T: tᵢ = πᵢ · T. */
+export function timeInStates(pi: number[], horizon: number): number[] {
+  const total = Number.isFinite(horizon) ? Math.max(0, horizon) : 0;
+  return pi.map((p) => Math.max(0, p) * total);
+}
+
 /** Средние времена пребывания в состоянии для непрерывной цепи: 1/λᵢ, где λᵢ — суммарная интенсивность выхода. */
 export function meanSojournTimes(generator: Matrix): number[] {
   return generator.map((row, i) => {

@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { PROJECT_NAME } from '@/data/navigation';
 
 export function Logo() {
   return (
@@ -21,8 +22,8 @@ export function Logo() {
         </svg>
       </span>
       <span className="leading-tight">
-        <span className="block text-sm font-semibold tracking-tight">Бернулли · Муавр — Лаплас</span>
-        <span className="hidden text-[11px] text-subtle-foreground sm:block">Вероятностная лаборатория</span>
+        <span className="block text-sm font-semibold tracking-tight">{PROJECT_NAME}</span>
+        <span className="hidden text-[11px] text-subtle-foreground sm:block">От Бернулли до цепей Маркова</span>
       </span>
     </Link>
   );

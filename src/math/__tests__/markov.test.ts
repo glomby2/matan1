@@ -5,6 +5,7 @@ import {
   generatorFromRates,
   meanReturnTimes,
   meanSojournTimes,
+  timeInStates,
   mm1,
   mm1Distribution,
   stationaryDistribution,
@@ -40,6 +41,14 @@ describe('матрица переходов', () => {
     const times = meanReturnTimes([0.6, 0.4]);
     expect(times[0]).toBeCloseTo(1 / 0.6, 12);
     expect(times[1]).toBeCloseTo(1 / 0.4, 12);
+  });
+
+  it('распределяет период наблюдения по состояниям: tᵢ = πᵢT', () => {
+    const times = timeInStates([0.6, 0.4], 1000);
+    expect(times).toEqual([600, 400]);
+    expect(times.reduce((sum, value) => sum + value, 0)).toBeCloseTo(1000, 12);
+    expect(timeInStates([0.5, 0.5], -10)).toEqual([0, 0]);
+    expect(timeInStates([0.5, 0.5], Number.POSITIVE_INFINITY)).toEqual([0, 0]);
   });
 
   it('эволюция сходится к стационарному распределению', () => {
