@@ -6,7 +6,6 @@ import { fieldsForMethod } from '@/math';
 import { Button } from '@/components/ui/button';
 import { Switch } from '@/components/ui/switch';
 import { Label } from '@/components/ui/label';
-import { MethodSelector } from './MethodSelector';
 import { NumberField } from './NumberField';
 
 const FIELD_META: Record<FieldName, { symbol: string; label: string; hint: (m: Method) => string; inputMode: 'numeric' | 'decimal' }> = {
@@ -32,7 +31,6 @@ interface CalculatorFormProps {
   state: CalculatorState;
   errors: Partial<Record<FieldName | 'general', string>>;
   computing: boolean;
-  onMethodChange: (m: Method) => void;
   onParamChange: (f: FieldName, v: string) => void;
   onContinuityChange: (v: boolean) => void;
   onPreset: (s: CalculatorState) => void;
@@ -44,7 +42,6 @@ export function CalculatorForm({
   state,
   errors,
   computing,
-  onMethodChange,
   onParamChange,
   onContinuityChange,
   onPreset,
@@ -60,11 +57,6 @@ export function CalculatorForm({
 
   return (
     <form onSubmit={handleSubmit} noValidate className="space-y-6">
-      <fieldset className="space-y-3">
-        <legend className="mb-3 text-xs font-semibold uppercase tracking-wider text-subtle-foreground">1. Метод решения</legend>
-        <MethodSelector value={state.method} onChange={onMethodChange} />
-      </fieldset>
-
       <fieldset>
         <legend className="mb-3 text-xs font-semibold uppercase tracking-wider text-subtle-foreground">2. Параметры</legend>
         <motion.div layout className="grid gap-4 sm:grid-cols-2">

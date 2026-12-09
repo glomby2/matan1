@@ -1,6 +1,12 @@
 /** Метод решения задачи. */
 export type Method = 'bernoulli' | 'local' | 'integral';
 
+/** Дополнительные темы, доступные в калькуляторе. */
+export type AdvancedMethod = 'clt' | 'lln' | 'chebyshev' | 'markov' | 'queue';
+
+/** Любой режим калькулятора: классические формулы или новая тема. */
+export type CalculatorMethod = Method | AdvancedMethod;
+
 /** Параметры, вводимые пользователем (в «сыром» виде — строки из полей формы). */
 export interface RawParams {
   n: string;

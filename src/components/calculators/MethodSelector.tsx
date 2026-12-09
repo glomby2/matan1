@@ -1,19 +1,36 @@
 import { motion } from 'framer-motion';
-import { Sigma, Sparkles, Waves } from 'lucide-react';
-import type { Method } from '@/types';
+import { ChartSpline, GitBranch, ListOrdered, ShieldCheck, Sigma, Sparkles, TrendingDown, Waves } from 'lucide-react';
+import type { CalculatorMethod } from '@/types';
 import { Formula } from '@/components/formulas/Formula';
 import { cn } from '@/utils/cn';
 
-const OPTIONS: { method: Method; title: string; subtitle: string; latex: string; icon: typeof Sigma }[] = [
+const OPTIONS: { method: CalculatorMethod; title: string; subtitle: string; latex: string; icon: typeof Sigma }[] = [
   { method: 'bernoulli', title: 'Формула Бернулли', subtitle: 'Точно · P(X = k)', latex: 'C_n^k p^k q^{n-k}', icon: Sigma },
-  { method: 'local', title: 'Локальная Муавра — Лапласа', subtitle: 'Приближённо · P(X = k)', latex: '\\tfrac{\\varphi(x)}{\\sqrt{npq}}', icon: Sparkles },
-  { method: 'integral', title: 'Интегральная Муавра — Лапласа', subtitle: 'Приближённо · P(a ≤ X ≤ b)', latex: '\\Phi(x_2) - \\Phi(x_1)', icon: Waves },
+  {
+    method: 'local',
+    title: 'Локальная Муавра — Лапласа',
+    subtitle: 'Приближённо · P(X = k)',
+    latex: '\\tfrac{\\varphi(x)}{\\sqrt{npq}}',
+    icon: Sparkles,
+  },
+  {
+    method: 'integral',
+    title: 'Интегральная Муавра — Лапласа',
+    subtitle: 'Приближённо · P(a ≤ X ≤ b)',
+    latex: '\\Phi(x_2) - \\Phi(x_1)',
+    icon: Waves,
+  },
+  { method: 'clt', title: 'Центральная предельная теорема', subtitle: 'Сумма и среднее', latex: '\\Phi(z_2)-\\Phi(z_1)', icon: ChartSpline },
+  { method: 'lln', title: 'Закон больших чисел', subtitle: 'Оценка для среднего', latex: '\\tfrac{\\sigma^2}{n\\varepsilon^2}', icon: TrendingDown },
+  { method: 'chebyshev', title: 'Неравенство Чебышёва', subtitle: 'Оценка отклонения', latex: '\\tfrac{D}{\\varepsilon^2}', icon: ShieldCheck },
+  { method: 'markov', title: 'Цепи Маркова', subtitle: 'Состояния и переходы', latex: '\\pi P=\\pi', icon: GitBranch },
+  { method: 'queue', title: 'Теория очередей', subtitle: 'Система M/M/1', latex: '\\rho=\\tfrac{\\lambda}{\\mu}', icon: ListOrdered },
 ];
 
 /** Выбор метода: вертикальный список — читается и в узкой боковой панели, и на телефоне. */
-export function MethodSelector({ value, onChange }: { value: Method; onChange: (m: Method) => void }) {
+export function MethodSelector({ value, onChange }: { value: CalculatorMethod; onChange: (m: CalculatorMethod) => void }) {
   return (
-    <div role="radiogroup" aria-label="Метод решения" className="grid gap-2">
+    <div role="radiogroup" aria-label="Метод решения" className="grid gap-2 sm:grid-cols-2 xl:grid-cols-4">
       {OPTIONS.map((opt) => {
         const active = opt.method === value;
         return (
